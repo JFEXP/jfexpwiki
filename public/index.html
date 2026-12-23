@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JFEXP Wiki</title>
+<meta name="claude:search" content="Wiki d'équipe sombre avec espaces thématiques, pages en Markdown, recherche et historique des versions. On y lit, crée et relie des pages de connaissance interne à partir de modèles. Ressemble à une base de connaissances type Notion ou Confluence.">
+<script>if (location.pathname.startsWith('/docs')) document.write('<base href="/">');</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="demo-banner" hidden>Mode démo — les modifications restent dans ce navigateur. Une fois déployé sur Cloudflare, le wiki est partagé.</div>
+<header class="topbar">
+  <button class="icon-btn only-mobile" id="nav-toggle" aria-label="Menu">☰</button>
+  <a href="#/" class="brand">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <circle cx="16" cy="16" r="6" fill="none" stroke="#5B6068" stroke-width="2.4"/>
+      <path d="M16 3a13 13 0 0 1 13 13" fill="none" stroke="#2474E8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M3 16A13 13 0 0 0 16 29" fill="none" stroke="#C9CCD1" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-name">JFEXP</span><span class="brand-sub">Wiki</span>
+  </a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Rechercher…  /" autocomplete="off" aria-label="Rechercher">
+    <div id="search-results" class="search-pop" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-primary member-only" id="new-page">+ Nouvelle page</button>
+    <div class="menu-wrap">
+      <button class="icon-btn" id="menu-btn" aria-label="Plus d'actions">⋯</button>
+      <div class="menu" id="menu" hidden>
+        <button data-act="new-space" class="member-only">Nouvel espace</button>
+        <button data-act="export" class="member-only">Exporter (JSON)</button>
+        <button data-act="shortcuts">Raccourcis clavier</button>
+      </div>
+    </div>
+    <span class="user" id="user"></span>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main id="main" class="main" tabindex="-1"></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<dialog id="dialog"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
